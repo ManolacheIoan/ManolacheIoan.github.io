@@ -29,6 +29,7 @@ function Badge({ lang }: { lang: Lang }) {
     <SectionLink
       lang={lang}
       id="proiecte"
+      toHeading
       className="group relative grid h-[5.5rem] w-[5.5rem] shrink-0 place-items-center self-center sm:h-32 sm:w-32 lg:h-40 lg:w-40"
     >
       <svg viewBox="0 0 200 200" className="spin-slow absolute inset-0 h-full w-full" aria-hidden="true">
@@ -88,7 +89,7 @@ export function Hero({ lang }: { lang: Lang }) {
               </span>
             ) : null}
             <span>
-              Galați · <LocalClock timeZone={profile.timeZone} locale={locale[lang].replace("_", "-")} />
+              {profile.city[lang]} · <LocalClock timeZone={profile.timeZone} locale={locale[lang].replace("_", "-")} />
             </span>
           </div>
         </div>
@@ -121,13 +122,13 @@ export function Hero({ lang }: { lang: Lang }) {
           <div className="fade-up md:col-span-5 md:justify-self-end" style={{ "--d": "0.5s" } as CSSProperties}>
             <p className="t-label max-w-[38ch] leading-relaxed text-muted">{profile.role[lang]}</p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <SectionLink lang={lang} id="proiecte" className="btn btn-primary">
+              <SectionLink lang={lang} id="proiecte" toHeading className="btn btn-primary">
                 {t.hero.seeWork} <Arrow />
               </SectionLink>
               <SectionLink lang={lang} id="contact" className="btn btn-ghost">
                 {t.hero.contact}
               </SectionLink>
-              <a href={profile.cv} download className="link-u t-label ml-1 inline-flex min-h-11 items-center gap-1.5 text-ink-2">
+              <a href={profile.cv} download="Ioan_Manolache_CV.pdf" className="link-u t-label ml-1 inline-flex min-h-11 items-center gap-1.5 text-ink-2">
                 {t.downloadCv} <Arrow dir="s" className="h-3.5 w-3.5" />
               </a>
             </div>

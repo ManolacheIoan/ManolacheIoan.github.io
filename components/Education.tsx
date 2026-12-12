@@ -17,9 +17,9 @@ export function Education({ lang }: { lang: Lang }) {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
-    <section id="educatie" aria-labelledby="edu-title" className="container-x py-24 sm:py-32">
+    <section id="educatie" data-jump="section" aria-labelledby="edu-title" className="container-x py-24 sm:py-32">
       <SectionHead index="03" kicker={t.sections.education.kicker} title={t.sections.education.title} id="edu-title" />
-      <ol ref={ref} className="relative mt-16 grid gap-16 md:ml-[25%] md:gap-20">
+      <ol ref={ref} className="relative mt-14 grid gap-16 sm:mt-20 md:ml-[25%] md:gap-20">
         {/* track + drawn line */}
         <span aria-hidden="true" className="absolute bottom-0 left-[7px] top-2 w-px bg-line" />
         <motion.span
@@ -69,6 +69,14 @@ export function Education({ lang }: { lang: Lang }) {
                   <p className="t-label text-muted">{t.education.thesis}</p>
                   <p className="mt-2 font-display text-xl font-medium tracking-[-0.02em]">{e.thesis.title[lang]}</p>
                   <p className="mt-2 text-ink-2">{e.thesis.summary[lang]}</p>
+                </div>
+              ) : null}
+
+              {e.internship ? (
+                <div className="mt-4 rounded-2xl border border-line bg-surface p-5">
+                  <p className="t-label text-muted">{t.education.internship}</p>
+                  <p className="mt-2 font-display text-xl font-medium tracking-[-0.02em]">{e.internship.title[lang]}</p>
+                  <p className="mt-2 text-ink-2">{e.internship.summary[lang]}</p>
                 </div>
               ) : null}
             </Reveal>

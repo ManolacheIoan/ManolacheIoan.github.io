@@ -5,8 +5,8 @@ import { locale, paths, type Lang } from "@/lib/i18n";
 export const siteTitle = `${profile.name} (${profile.alias})`;
 
 export const siteDescription: Record<Lang, string> = {
-  ro: "Portofoliul lui Ioan Manolache (John Mnl): full-stack developer din Galați, masterand în Informatică Aplicată la UGAL și fondatorul Manotek. Proiecte cu Next.js, TypeScript, Python și PostgreSQL.",
-  en: "Portfolio of Ioan Manolache (John Mnl): full-stack developer from Galați, Romania, MSc student in Applied Computer Science at UGAL and founder of Manotek. Projects built with Next.js, TypeScript, Python and PostgreSQL.",
+  ro: "Portofoliul lui Ioan Manolache (John Mnl): Software Engineer din România, care construiește aplicații full-stack, masterand în Automatică și Informatică Aplicată la UGAL și fondatorul Manotek. Proiecte cu Next.js, TypeScript, Python și PostgreSQL.",
+  en: "Portfolio of Ioan Manolache (John Mnl): Software Engineer from Romania building full-stack applications, MSc student in Automation and Applied Informatics at UGAL and founder of Manotek. Projects built with Next.js, TypeScript, Python and PostgreSQL.",
 };
 
 export const themeColor = [
@@ -28,9 +28,9 @@ export function baseMetadata(lang: Lang): Metadata {
       siteName: `${profile.alias} · ${profile.name}`,
       locale: locale[lang],
       alternateLocale: locale[lang === "ro" ? "en" : "ro"],
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: siteTitle }],
+      images: [{ url: "/og-v2.png", width: 1200, height: 630, alt: siteTitle }],
     },
-    twitter: { card: "summary_large_image", images: ["/og.png"] },
+    twitter: { card: "summary_large_image", images: ["/og-v2.png"] },
     icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
   };
 }
@@ -50,7 +50,7 @@ export function pageMetadata(lang: Lang, opts: { title?: string; description?: s
       ...(opts.title ? { title: `${opts.title} · ${profile.alias}` } : {}),
       ...(opts.description ? { description: opts.description } : {}),
       locale: locale[lang],
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: siteTitle }],
+      images: [{ url: "/og-v2.png", width: 1200, height: 630, alt: siteTitle }],
     },
   };
 }

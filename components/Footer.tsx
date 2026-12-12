@@ -37,15 +37,15 @@ export function Footer({ lang }: { lang: Lang }) {
               <SocialIcon name={s.name} />
             </a>
           ))}
-          <a href={profile.cv} download className="grid h-11 place-items-center rounded-full border border-line px-4 t-label transition hover:border-accent hover:bg-accent hover:text-on-accent">
+          <a href={profile.cv} download="Ioan_Manolache_CV.pdf" className="grid h-11 place-items-center rounded-full border border-line px-4 t-label transition hover:border-accent hover:bg-accent hover:text-on-accent">
             {t.cv} ↓
           </a>
         </div>
       </div>
 
       {/* Giant wordmark */}
-      <p aria-hidden="true" className="footer-mark container-x mt-14 select-none whitespace-nowrap font-display font-bold leading-[0.8] tracking-[-0.06em]">
-        John Mnl<span className="text-accent-fg">.</span>
+      <p aria-hidden="true" className="footer-mark container-x mt-14 select-none whitespace-nowrap text-center font-display font-bold leading-[0.8] tracking-[-0.06em]">
+        John Mnl<span className="ml-[0.12em] text-accent-fg">.</span>
       </p>
 
       <div className="container-x flex flex-wrap items-center justify-between gap-4 border-t border-line py-6 text-sm text-muted">
