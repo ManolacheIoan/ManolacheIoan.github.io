@@ -21,7 +21,8 @@ export type Project = {
   image?: string;
   /** Built-in diagram instead of a screenshot. */
   diagram?: "watch";
-  links?: { label: L; href: string }[];
+  /** Without href the entry is shown as plain text (e.g. "Code on request"). */
+  links?: { label: L; href?: string }[];
 };
 
 const NEXT_TS = ["nextjs", "react", "typescript"];
@@ -67,7 +68,7 @@ export const projects: Project[] = [
     statusTone: "local",
     tech: [...NEXT_TS, "tailwind"],
     image: "alegemasina",
-    links: [{ label: { ro: "Cod sursă", en: "Source code" }, href: "https://github.com/ManolacheIoan/used-car-advisor" }],
+    links: [{ label: { ro: "Cod la cerere", en: "Code on request" } }],
   },
   {
     slug: "fitplan",

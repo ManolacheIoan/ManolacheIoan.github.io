@@ -82,11 +82,17 @@ export function ProjectPage({ project, lang }: { project: Project; lang: Lang })
                 <div className="bg-bg p-5">
                   <dt className="t-label text-muted">{t.links}</dt>
                   <dd className="mt-2 grid gap-1">
-                    {project.links.map((l) => (
-                      <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="link-u inline-flex w-fit items-center gap-2">
-                        {l.label[lang]} <Arrow dir="ne" className="h-3.5 w-3.5" />
-                      </a>
-                    ))}
+                    {project.links.map((l) =>
+                      l.href ? (
+                        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="link-u inline-flex w-fit items-center gap-2">
+                          {l.label[lang]} <Arrow dir="ne" className="h-3.5 w-3.5" />
+                        </a>
+                      ) : (
+                        <span key={l.label.en} className="text-ink-2">
+                          {l.label[lang]}
+                        </span>
+                      ),
+                    )}
                   </dd>
                 </div>
               ) : null}
